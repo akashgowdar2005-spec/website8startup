@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>80startup | Startup Showcase, Investor & Mentor Platform</title>
+  <link rel="icon" href="data:," />
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            midnight: '#0B1120',
+            surface: '#111827',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+            'glow-border': 'glowBorder 3s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            glowBorder: {
+              '0%': { boxShadow: '0 0 15px rgba(16, 185, 129, 0.2), inset 0 0 10px rgba(99, 102, 241, 0.1)' },
+              '100%': { boxShadow: '0 0 28px rgba(16, 185, 129, 0.45), inset 0 0 18px rgba(99, 102, 241, 0.25)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060913;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.2), 0 0 20px rgba(99, 102, 241, 0.15);
+    }
+
+    /* Custom Animated Investment Range Slider */
+    input[type="range"].invest-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #1E293B;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    input[type="range"].invest-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #3B82F6);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.85), 0 0 40px rgba(59, 130, 246, 0.5);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"].invest-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 1), 0 0 50px rgba(59, 130, 246, 0.8);
+    }
+
+    input[type="range"].invest-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.25);
+    }
+
+    input[type="range"].invest-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #3B82F6);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.85);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    /* Animated Shimmer Button */
+    .btn-shimmer {
+      background: linear-gradient(110deg, #059669 0%, #10B981 35%, #34D399 50%, #10B981 65%, #059669 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Particle Burst Animation */
+    @keyframes popUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.25); }
+    }
+    .price-spark {
+      animation: popUpFade 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-enter {
+      animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Professional theme override */
+    body {
+      background: #f4f7fb !important;
+      color: #182230 !important;
+    }
+
+    #bg-canvas {
+      display: block !important;
+      opacity: 0.28 !important;
+    }
+
+    body > .fixed.top-\[-15\%\],
+    body > .fixed.bottom-\[-15\%\] {
+      display: none !important;
+    }
+
+    .glass-card {
+      background: #ffffff !important;
+      border: 1px solid #dde4ec !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    header.glass-card {
+      background: rgba(255, 255, 255, 0.96) !important;
+      box-shadow: 0 1px 0 #dde4ec;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: #d6a0a5 !important;
+      box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.32) !important;
+    }
+
+    .animate-float {
+      animation: eyebrow-float 6s ease-in-out infinite !important;
+    }
+
+    @keyframes eyebrow-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes startup-card-enter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #startup-grid article {
+      animation: startup-card-enter 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    #startup-grid article:nth-child(2) { animation-delay: 45ms; }
+    #startup-grid article:nth-child(3) { animation-delay: 90ms; }
+    #startup-grid article:nth-child(4) { animation-delay: 135ms; }
+    #startup-grid article:nth-child(5) { animation-delay: 180ms; }
+    #startup-grid article:nth-child(6) { animation-delay: 225ms; }
+
+    .brand-mark {
+      transition: transform 220ms ease, box-shadow 220ms ease !important;
+    }
+
+    a:hover .brand-mark {
+      transform: rotate(-5deg) scale(1.05);
+      box-shadow: 0 7px 18px rgba(180, 35, 47, 0.18);
+    }
+
+    [class*="text-white"],
+    [class*="text-slate-1"],
+    [class*="text-slate-2"],
+    [class*="text-slate-3"] {
+      color: #182230 !important;
+    }
+
+    [class*="text-slate-4"],
+    [class*="text-slate-5"] {
+      color: #5b6878 !important;
+    }
+
+
+    [class*="text-emerald"],
+    [class*="text-teal"],
+    [class*="text-indigo"],
+    [class*="text-purple"] {
+      color: #b4232f !important;
+    }
+
+    [class*="text-amber"],
+    [class*="text-yellow"],
+    [class*="text-orange"] {
+      color: #8a6700 !important;
+    }
+
+    [class*="rounded-full"][class*="bg-emerald"] {
+      background: #fdf0f1 !important;
+      border-color: #cbd8e7 !important;
+      color: #b4232f !important;
+    }
+
+    [class*="bg-slate-9"],
+    [class*="bg-slate-8"],
+    [class*="bg-slate-9"] {
+      background-color: #f8fafc !important;
+    }
+
+    [class*="bg-white/"],
+    [class*="bg-black/"] {
+      background-color: #ffffff !important;
+    }
+
+    [class*="bg-emerald-"]:not([class*="/"]),
+    [class*="bg-teal-"]:not([class*="/"]),
+    [class*="bg-indigo-"]:not([class*="/"]),
+    [class*="bg-purple-"]:not([class*="/"]) {
+      background-color: #b4232f !important;
+      color: #ffffff !important;
+    }
+
+    [class*="bg-emerald-"][class*="/"],
+    [class*="bg-teal-"][class*="/"],
+    [class*="bg-indigo-"][class*="/"],
+    [class*="bg-purple-"][class*="/"] {
+      background-color: #fdf0f1 !important;
+      color: #92202a !important;
+    }
+
+    [class*="border-emerald"],
+    [class*="border-teal"],
+    [class*="border-indigo"],
+    [class*="border-purple"],
+    [class*="border-white/"],
+    [class*="border-slate"] {
+      border-color: #d7e0ea !important;
+    }
+
+    [class*="from-"],
+    [class*="via-"],
+    [class*="to-"] {
+      background-image: none !important;
+    }
+
+    .bg-gradient-to-r,
+    .bg-gradient-to-b,
+    .bg-gradient-to-br,
+    [class*="bg-gradient"] {
+      background: #ffffff !important;
+      background-image: none !important;
+      animation: none !important;
+    }
+
+    button.bg-gradient-to-r,
+    button.bg-gradient-to-b,
+    button.bg-gradient-to-br,
+    .btn-shimmer {
+      background: #b4232f !important;
+      background-image: none !important;
+      color: #ffffff !important;
+    }
+
+    header button,
+    header button *,
+    button[type="submit"],
+    button[type="submit"] *,
+    .btn-shimmer,
+    .btn-shimmer *,
+    #detail-website-link,
+    #detail-website-link * {
+      color: #ffffff !important;
+    }
+
+    header button,
+    button[type="submit"],
+    .btn-shimmer,
+    #detail-website-link {
+      background: #b4232f !important;
+      border-color: #b4232f !important;
+      box-shadow: 0 4px 12px rgba(180, 35, 47, 0.18) !important;
+    }
+
+    header button:hover,
+    button[type="submit"]:hover,
+    .btn-shimmer:hover,
+    #detail-website-link:hover {
+      background: #9f1f2b !important;
+      border-color: #9f1f2b !important;
+    }
+
+    header button[class*="bg-indigo-"][class*="/"] {
+      background: #b4232f !important;
+      border-color: #b4232f !important;
+      color: #ffffff !important;
+    }
+
+    header button[class*="bg-indigo-"][class*="/"] * {
+      color: #ffffff !important;
+    }
+
+    .group:hover [class*="group-hover:bg-emerald-"] {
+      background: #b4232f !important;
+      color: #ffffff !important;
+    }
+
+    [class*="text-gradient"],
+    .bg-clip-text {
+      background: none !important;
+      -webkit-text-fill-color: #182230 !important;
+      color: #182230 !important;
+    }
+
+    button,
+    a,
+    input,
+    textarea,
+    select {
+      transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease !important;
+    }
+
+    input,
+    textarea,
+    select {
+      background: #ffffff !important;
+      border-color: #ccd6e2 !important;
+      color: #182230 !important;
+      box-shadow: none !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #7b8794 !important;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #b4232f !important;
+      outline: 2px solid rgba(180, 35, 47, 0.12) !important;
+      outline-offset: 1px;
+    }
+
+    input[type="range"].invest-slider {
+      background: #dfe7f0 !important;
+    }
+
+    input[type="range"].invest-slider::-webkit-slider-thumb {
+      background: #b4232f !important;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(180, 35, 47, 0.24) !important;
+    }
+
+    input[type="range"].invest-slider::-moz-range-thumb {
+      background: #b4232f !important;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(180, 35, 47, 0.24) !important;
+    }
+
+    #startup-detail-modal {
+      background: rgba(15, 23, 42, 0.48) !important;
+      backdrop-filter: blur(4px) !important;
+    }
+
+    #startup-detail-modal [class*="rounded"] {
+      box-shadow: none;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f4f7fb;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c2ccd8;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9eabba;
+    }
+
+    ::selection {
+      background: #d7e5f7;
+      color: #182230;
+    }
+
+    body,
+    body.antialiased {
+      background: #f4f7fb !important;
+      background-color: #f4f7fb !important;
+    }
+
+    #category-filters .filter-btn {
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 1px solid #cbd6e3 !important;
+      color: #334155 !important;
+      box-shadow: none !important;
+    }
+
+    #category-filters .filter-btn.active {
+      background: #b4232f !important;
+      background-image: none !important;
+      border-color: #b4232f !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(180, 35, 47, 0.18) !important;
+    }
+
+    #category-filters .filter-btn:hover {
+      border-color: #b4232f !important;
+      color: #b4232f !important;
+    }
+
+    #category-filters .filter-btn.active:hover {
+      background: #9f1f2b !important;
+      border-color: #9f1f2b !important;
+      color: #ffffff !important;
+    }
+
+    .milestones-title {
+      color: #475569 !important;
+    }
+
+    #detail-milestones > span {
+      background: #fdf0f1 !important;
+      border-color: #ecc8cc !important;
+      color: #92202a !important;
+    }
+
+    .startup-card-accent,
+    #slider-progress-fill {
+      background: #b4232f !important;
+      background-image: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bg-canvas {
+        display: none !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Interactive Ambient Particle Grid Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Radial Ambient Glows -->
+  <div class="fixed top-[-15%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-indigo-600/15 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-15%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-emerald-600/15 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 group" aria-label="80startup home">
+        <div class="brand-mark w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-emerald-300 bg-clip-text text-transparent">80startup</span>
+          <span class="hidden sm:block text-[11px] font-mono text-emerald-400/90 tracking-wider uppercase">Capital & Mentorship OS</span>
+        </div>
+      </a>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <!-- Register Startup CTA -->
+        <a href="/founder/register/" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold border border-indigo-400/30 shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-2 active:scale-95">
+          <svg class="w-4 h-4 text-indigo-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Register Your Startup</span>
+        </a>
+
+        <!-- Founder login -->
+        <a href="/founder/login/" class="relative px-3.5 sm:px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-slate-100 text-xs sm:text-sm font-semibold border border-emerald-500/30 transition-all flex items-center gap-2 active:scale-95">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span>Founder Login</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-4xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono mb-6 animate-float">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>STARTUP SHOWCASE • MIN INVESTMENT INTEREST ₹15,000 • DIRECT FOUNDER ACCESS</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-5">
+        Where Bold <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">Startups</span> Meet Smart <span class="bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400 bg-clip-text text-transparent">Capital & Mentors</span>
+      </h1>
+
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+        Explore startup profiles, inspect their creation journey, watch pitch videos, visit company websites, submit non-binding investment interest from <span class="font-mono text-emerald-300 font-semibold">₹15,000</span>, or offer strategic mentorship.
+      </p>
+
+      <!-- Live Platform Telemetry Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <div id="stat-startups" class="text-xl sm:text-2xl font-mono font-bold text-white">—</div>
+          <div class="text-xs text-slate-400 mt-1">Active Startups</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <div id="stat-valuation" class="text-xl sm:text-2xl font-mono font-bold text-emerald-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">Combined listed valuations</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <div id="stat-committed" class="text-xl sm:text-2xl font-mono font-bold text-amber-300">Private</div>
+          <div class="text-xs text-slate-400 mt-1">Investor offers in admin</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <div id="stat-mentors" class="text-xl sm:text-2xl font-mono font-bold text-indigo-400">Private</div>
+          <div class="text-xs text-slate-400 mt-1">Mentor offers in admin</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directory Filter & Search Controls -->
+    <section class="mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="category-filters">
+        <button data-cat="All" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 transition-all whitespace-nowrap">All Ventures</button>
+        <button data-cat="AI & Robotics" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all whitespace-nowrap">AI & Robotics</button>
+        <button data-cat="CleanTech" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all whitespace-nowrap">CleanTech</button>
+        <button data-cat="FinTech" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all whitespace-nowrap">FinTech</button>
+        <button data-cat="HealthTech" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all whitespace-nowrap">HealthTech</button>
+      </div>
+
+      <div class="relative w-full md:w-72">
+        <input id="search-input" type="text" placeholder="Search startups or tech..." class="w-full pl-10 pr-4 py-2.5 rounded-xl glass-card text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500/60 transition-colors" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Startup Showcase Directory Grid -->
+    <section id="startup-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Dynamically populated by JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: STARTUP DETAIL, VIDEO PITCH, WEBSITE, INVESTOR & MENTOR HUB  -->
+  <!-- ===================================================================== -->
+  <div id="startup-detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 backdrop-blur-md p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-enter relative w-full max-w-6xl glass-card rounded-3xl border border-white/15 shadow-2xl overflow-hidden my-4">
+        
+        <!-- Top Banner Header -->
+        <div id="detail-banner" class="relative p-6 sm:p-8 bg-gradient-to-r from-indigo-950/90 via-slate-900 to-emerald-950/80 border-b border-white/10">
+          <button onclick="closeDetailModal()" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pr-10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span id="detail-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AI & Robotics</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-300 border border-white/10">
+                  Founded: <strong id="detail-founded" class="text-white">Jan 2024</strong>
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  Team: <strong id="detail-founders" class="text-white">Founding Team</strong>
+                </span>
+              </div>
+              <h2 id="detail-name" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Startup Name</h2>
+              <p id="detail-tagline" class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-2xl">Tagline goes here</p>
+            </div>
+
+            <!-- Market Value Highlight Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-400/30 bg-gradient-to-br from-amber-500/10 to-emerald-500/10 shrink-0 animate-glow-border">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                Current Market Valuation
+              </div>
+              <div id="detail-market-value" class="text-2xl sm:text-3xl font-mono font-extrabold text-white mt-1">₹2,50,00,000</div>
+              <div id="detail-market-value-sub" class="text-xs font-mono text-emerald-300 mt-0.5">Startup-listed valuation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body Content -->
+        <div class="p-6 sm:p-8 space-y-8">
+
+          <!-- Row 1: Startup Story/Journey + Website Link & Intro Video Showcase -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left 6 Cols: Origin Story, How It Was Built & Milestones -->
+            <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+              <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 h-full">
+                <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                  </span>
+                  How It Was Built & Startup Journey
+                </h3>
+                <p id="detail-story" class="text-slate-300 text-sm leading-relaxed whitespace-pre-line">
+                  Detailed story...
+                </p>
+
+                <!-- Milestones Pills -->
+                <div class="mt-5 pt-4 border-t border-white/10">
+                  <div class="milestones-title text-xs font-mono uppercase mb-2.5">Key Execution Milestones</div>
+                  <div id="detail-milestones" class="flex flex-wrap gap-2">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Company Website Action Card -->
+              <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 bg-emerald-950/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Official Startup Website</div>
+                  <div id="detail-website-display" class="text-sm font-mono text-white truncate mt-0.5">https://example.com</div>
+                </div>
+                <a id="detail-website-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20 shrink-0">
+                  <span>Visit Startup Website</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right 6 Cols: Startup Team Introduction Video Space + Live Video Upload/Paste -->
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </span>
+                    Team Introduction & Pitch Video
+                  </h3>
+                  <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">Visible to Investors & Mentors</span>
+                </div>
+
+                <!-- Video Player Container -->
+                <div id="video-player-wrapper" class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-white/15 shadow-inner">
+                  <!-- Populated dynamically with either YouTube iframe, HTML5 video, or Interactive Pitch Deck Player -->
+                </div>
+              </div>
+
+              <!-- Admin-managed pitch video URL -->
+              <div class="mt-4 pt-4 border-t border-white/10">
+                <label class="block text-xs font-mono text-slate-300 mb-2">
+                  Admin: paste a video URL or YouTube iframe code
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="update-video-url-input" type="text" placeholder="YouTube URL or pasted iframe code" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                  <button type="button" onclick="applyUpdatedVideoUrl()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shrink-0">
+                    Set Video
+                  </button>
+                  <a href="/admin/" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold text-center">Admin login</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: DUAL-COLUMN ENGAGEMENT HUB (INVESTOR COLUMN & MENTOR COLUMN) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+            
+            <!-- ========================================== -->
+            <!-- COLUMN 1: INVESTOR COLUMN (ANIMATED RANGE) -->
+            <!-- ========================================== -->
+            <div class="relative rounded-3xl p-6 sm:p-7 bg-gradient-to-b from-emerald-950/40 via-slate-900/90 to-slate-950 border border-emerald-500/35 shadow-xl overflow-hidden">
+              <!-- Decorative Top Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-500"></div>
+
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Column 01 • Capital Allocation</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Investor Interest</h3>
+                </div>
+                <div id="investor-tier-badge" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-sm transition-all">
+                  🌱 Angel Seed
+                </div>
+              </div>
+
+              <!-- Animated Pricing Range Interactive Box -->
+              <div class="relative rounded-2xl p-5 bg-slate-950/80 border border-white/10 mb-5">
+                <div class="flex items-end justify-between gap-2 mb-2">
+                  <div>
+                    <div class="text-xs text-slate-400 font-medium">Your Investment Ticket</div>
+                    <div class="relative inline-block">
+                      <span id="animated-price-display" class="text-3xl sm:text-4xl font-mono font-extrabold bg-gradient-to-r from-emerald-300 via-white to-teal-300 bg-clip-text text-transparent transition-transform duration-150 inline-block">
+                        ₹15,000
+                      </span>
+                      <div id="spark-container" class="absolute -top-2 right-0"></div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[11px] font-mono text-slate-400">Est. Equity Stake</div>
+                    <div id="estimated-equity-display" class="text-base sm:text-lg font-mono font-bold text-amber-300">0.060%</div>
+                  </div>
+                </div>
+
+                <!-- Animated Progress Track + Range Slider -->
+                <div class="relative my-5">
+                  <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden absolute top-1/2 -translate-y-1/2 pointer-events-none">
+                    <div id="slider-progress-fill" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500 rounded-full transition-all duration-75" style="width: 0%;"></div>
+                  </div>
+                  <input id="investment-range-slider" type="range" min="15000" max="5000000" step="5000" value="15000" class="invest-slider" />
+                </div>
+
+                <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                  <span>Min: ₹15,000</span>
+                  <span>₹10L</span>
+                  <span>₹25L</span>
+                  <span>Max: ₹50,00,000</span>
+                </div>
+
+                <!-- Quick Select Animated Preset Pills -->
+                <div class="grid grid-cols-4 gap-2 mt-4">
+                  <button type="button" onclick="setInvestmentPreset(15000)" class="preset-pill py-1.5 px-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-slate-200 transition-all">₹15K</button>
+                  <button type="button" onclick="setInvestmentPreset(100000)" class="preset-pill py-1.5 px-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-slate-200 transition-all">₹1L</button>
+                  <button type="button" onclick="setInvestmentPreset(500000)" class="preset-pill py-1.5 px-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-slate-200 transition-all">₹5L</button>
+                  <button type="button" onclick="setInvestmentPreset(2500000)" class="preset-pill py-1.5 px-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-slate-200 transition-all">₹25L</button>
+                </div>
+              </div>
+
+              <!-- Investor Submission Form -->
+              <form id="investor-form" onsubmit="submitInvestorOffer(event)" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">Investor / Firm Name *</label>
+                    <input id="inv-name" type="text" required placeholder="e.g. Aarav Mehta / Peak VC" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">Work Email *</label>
+                    <input id="inv-email" type="email" required placeholder="aarav@fund.in" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input id="inv-phone" type="tel" placeholder="Phone number (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                  <input id="inv-organization" type="text" placeholder="Fund / organization (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                </div>
+                <textarea id="inv-message" rows="2" placeholder="Message to the founder (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 resize-none"></textarea>
+
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">Custom Exact Amount (₹ Min 15,000)</label>
+                  <input id="inv-custom-amount" type="number" min="15000" step="1000" value="15000" oninput="syncSliderFromInput(this.value)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-white/15 text-sm font-mono text-emerald-300 focus:outline-none focus:border-emerald-400" />
+                </div>
+
+                <p class="text-xs text-slate-400">Have an account? <a class="text-emerald-300 underline" href="{% url 'investor_login' %}">Sign in</a> · <a class="text-emerald-300 underline" href="{% url 'investor_register' %}">Register</a></p>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl btn-shimmer text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 hover:scale-[1.01] active:scale-[0.99] transition-transform flex items-center justify-center gap-2">
+                  <span>Submit Investment Interest</span>
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- COLUMN 2: MENTOR COLUMN (STRATEGIC ADVICE) -->
+            <!-- ========================================== -->
+            <div class="relative rounded-3xl p-6 sm:p-7 bg-gradient-to-b from-indigo-950/40 via-slate-900/90 to-slate-950 border border-indigo-500/35 shadow-xl overflow-hidden flex flex-col justify-between">
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-400 to-amber-400"></div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-indigo-400 font-bold">Column 02 • Advisory & Growth</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Mentor Partnership</h3>
+                  </div>
+                  <div class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40">
+                    🧭 Advisory Board
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                  Guide this founding team with domain expertise, distribution channels, or technical architecture. Your offer will be stored for staff review in the admin dashboard.
+                </p>
+
+                <form id="mentor-form" onsubmit="submitMentorOffer(event)" class="space-y-3.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs text-slate-300 mb-1">Mentor Full Name *</label>
+                      <input id="men-name" type="text" required placeholder="e.g. Dr. Priya Nair" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+                    </div>
+                    <div>
+                      <label class="block text-xs text-slate-300 mb-1">Email / LinkedIn URL *</label>
+                      <input id="men-contact" type="text" required placeholder="priya@tech.io or linkedin.com/in/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="men-phone" type="tel" placeholder="Phone number (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+                    <input id="men-organization" type="text" placeholder="Organization (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+                    <input id="men-experience" type="number" min="0" max="80" placeholder="Years of experience (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1.5">Primary Mentorship Domain</label>
+                    <select id="men-domain" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-400">
+                      <option value="Go-To-Market & Enterprise Sales">Go-To-Market & Enterprise Sales</option>
+                      <option value="AI / DeepTech System Architecture">AI / DeepTech System Architecture</option>
+                      <option value="Fundraising & Term Sheet Strategy">Fundraising & Term Sheet Strategy</option>
+                      <option value="Product-Led Growth & UX">Product-Led Growth & UX</option>
+                      <option value="Legal, Compliance & IP">Legal, Compliance & IP</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">How You Can Help This Startup *</label>
+                    <textarea id="men-note" rows="3" required placeholder="Share your background and how you'd like to mentor this team..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 resize-none"></textarea>
+                  </div>
+
+                  <p class="text-xs text-slate-400">Have an account? <a class="text-indigo-300 underline" href="{% url 'mentor_login' %}">Sign in</a> · <a class="text-indigo-300 underline" href="{% url 'mentor_register' %}">Register</a></p>
+                  <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-500 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-600/30 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                    <span>Submit Mentor Offer</span>
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT & STATE ENGINE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // PERSISTENT STATE (DJANGO API)
+    // -------------------------------------------------------------------------
+    let startups = [];
+
+    let activeStartupId = null;
+    let activeCategory = 'All';
+    let searchQuery = '';
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function getCsrfToken() {
+      const match = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/);
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    async function apiRequest(url, method = 'GET', payload = null) {
+      const options = {
+        method,
+        headers: { 'Accept': 'application/json' }
+      };
+      if (payload !== null) {
+        options.headers['Content-Type'] = 'application/json';
+        options.headers['X-CSRFToken'] = getCsrfToken();
+        options.body = JSON.stringify(payload);
+      }
+
+      const response = await fetch(url, options);
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(`Unexpected server response (${response.status}).`);
+      }
+      const result = await response.json();
+      if (!response.ok) {
+        const messages = result.errors
+          ? Object.values(result.errors).flat().map(error => error.message).join(' ')
+          : result.error || result.detail;
+        throw new Error(messages || 'The request could not be completed.');
+      }
+      return result;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. CURRENCY & FORMATTING HELPERS (INDIAN RUPEE CRORE / LAKH FORMAT)
+    // -------------------------------------------------------------------------
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function formatShortINR(num) {
+      const n = Number(num);
+      if (n >= 10000000) {
+        return '₹' + (n / 10000000).toFixed(2).replace(/\.00$/, '') + ' Cr';
+      }
+      if (n >= 100000) {
+        return '₹' + (n / 100000).toFixed(2).replace(/\.00$/, '') + ' L';
+      }
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-emerald-500/50' : 'border-indigo-500/50';
+      const iconBg = type === 'success' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-indigo-500/20 text-indigo-300';
+
+      toast.className = `pointer-events-auto glass-card rounded-2xl p-4 border ${borderColor} shadow-2xl flex items-start gap-3 transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-xl ${iconBg} flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-bold text-white">${escapeHtml(title)}</div>
+          <div class="text-xs text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(message)}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. TELEMETRY & DIRECTORY RENDERING
+    // -------------------------------------------------------------------------
+    function updateTelemetryStats() {
+      document.getElementById('stat-startups').textContent = startups.length;
+
+      const totalVal = startups.reduce((acc, s) => acc + Number(s.marketValue || 0), 0);
+      document.getElementById('stat-valuation').textContent = formatShortINR(totalVal);
+    }
+
+    function renderStartupGrid() {
+      const grid = document.getElementById('startup-grid');
+      const filtered = startups.filter(s => {
+        const matchesCat = activeCategory === 'All' || s.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch = !q ||
+          `${s.name} ${s.tagline} ${s.category} ${s.founders}`.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-3xl p-12 text-center">
+            <p class="text-slate-400 text-base">No startups matched your filter criteria.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(startup => {
+        const accent = escapeHtml(startup.accent || 'from-emerald-500 to-indigo-500');
+        return `
+          <article data-startup-id="${escapeHtml(startup.id)}" tabindex="0" role="button" class="group cursor-pointer glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+            <!-- Top Gradient Strip -->
+            <div class="startup-card-accent absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accent} opacity-80 group-hover:opacity-100 transition-opacity"></div>
+
+            <div>
+              <!-- Category & Founded Date -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-emerald-300 border border-emerald-500/25">
+                  ${escapeHtml(startup.category)}
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Est. ${escapeHtml(startup.founded)}</span>
+              </div>
+
+              <!-- Startup Name & Tagline -->
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${accent} flex items-center justify-center text-white font-extrabold text-lg shadow-lg shrink-0">
+                  ${startup.logo ? `<img src="${escapeHtml(startup.logo)}" alt="" class="w-full h-full rounded-2xl object-cover">` : escapeHtml(startup.name.charAt(0))}
+                </div>
+                <div>
+                  <h3 class="text-xl font-extrabold text-white group-hover:text-emerald-300 transition-colors">${escapeHtml(startup.name)}</h3>
+                  <p class="text-xs text-slate-400">by ${escapeHtml(startup.founders)}</p>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-300 line-clamp-2 leading-relaxed mt-3 mb-5">
+                ${escapeHtml(startup.tagline)}
+              </p>
+            </div>
+
+            <div>
+              <!-- Market Value Box -->
+              <div class="rounded-2xl p-3.5 bg-slate-950/75 border border-white/10 flex items-center justify-between mb-4">
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Market Valuation</div>
+                  <div class="text-lg font-mono font-extrabold text-amber-300">${escapeHtml(formatShortINR(startup.marketValue))}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Min Ticket</div>
+                  <div class="text-sm font-mono font-bold text-emerald-400">₹15,000</div>
+                </div>
+              </div>
+
+              <!-- Action Footer -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-slate-400">
+                  Open for investor & mentor offers
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 group-hover:bg-emerald-500 group-hover:text-slate-950 px-3.5 py-2 rounded-xl transition-all">
+                  <span>Inspect & Invest</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('startup-grid').addEventListener('click', event => {
+      const card = event.target.closest('[data-startup-id]');
+      if (card) openStartupDetail(card.dataset.startupId);
+    });
+    document.getElementById('startup-grid').addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const card = event.target.closest('[data-startup-id]');
+      if (!card) return;
+      event.preventDefault();
+      openStartupDetail(card.dataset.startupId);
+    });
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === 'All') {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 transition-all whitespace-nowrap';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all whitespace-nowrap';
+        }
+      });
+      renderStartupGrid();
+    }
+
+    // Category & Search Event Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all whitespace-nowrap';
+        });
+        btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 transition-all whitespace-nowrap';
+        renderStartupGrid();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderStartupGrid();
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. STARTUP DETAIL MODAL & VIDEO PLAYER ENGINE
+    // -------------------------------------------------------------------------
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      const match = url.match(regExp);
+      return (match && /^[\w-]{11}$/.test(match[2])) ? match[2] : null;
+    }
+
+    function extractYouTubeStart(url) {
+      const match = url && url.match(/[?&]start=(\d+)/);
+      return match ? match[1] : '';
+    }
+
+    function renderVideoPlayer(startup) {
+      const wrapper = document.getElementById('video-player-wrapper');
+      const ytId = extractYouTubeId(startup.videoUrl);
+
+      if (ytId) {
+        const start = extractYouTubeStart(startup.videoUrl);
+        wrapper.innerHTML = `
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${ytId}?playsinline=1&rel=0${start ? `&start=${start}` : ''}" title="${escapeHtml(startup.name)} Pitch Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        `;
+      } else if (startup.videoUrl && (startup.videoUrl.startsWith('blob:') || startup.videoUrl.match(/\.(mp4|webm|ogg)(\?.*)?$/i))) {
+        wrapper.innerHTML = `
+          <video class="w-full h-full object-cover" controls playsinline src="${escapeHtml(startup.videoUrl)}"></video>
+        `;
+      } else {
+        // Sleek Interactive Pitch Deck / Founder Intro Simulation Stage
+        wrapper.innerHTML = `
+          <div class="w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950/70 to-emerald-950/60 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center mb-3 shadow-lg shadow-emerald-500/20 animate-pulse">
+              <svg class="w-8 h-8 text-emerald-300 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <div class="text-sm sm:text-base font-bold text-white">${escapeHtml(startup.name)} — Founder Intro Reel</div>
+            <p class="text-xs text-slate-300 max-w-sm mt-1">
+              Presented by <span class="text-emerald-300 font-semibold">${escapeHtml(startup.founders)}</span>. Add a hosted pitch video link from the admin account.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function openStartupDetail(startupId) {
+      const startup = startups.find(s => s.id === startupId);
+      if (!startup) return;
+      activeStartupId = startupId;
+      apiRequest(`/api/startups/${encodeURIComponent(startupId)}/view/`, 'POST', {})
+        .catch(error => console.error('Could not record startup view:', error));
+
+      document.getElementById('detail-category').textContent = startup.category;
+      document.getElementById('detail-founded').textContent = startup.founded;
+      document.getElementById('detail-founders').textContent = startup.founders;
+      document.getElementById('detail-name').textContent = startup.name;
+      document.getElementById('detail-tagline').textContent = startup.tagline;
+      document.getElementById('detail-market-value').textContent = formatINR(startup.marketValue);
+      document.getElementById('detail-market-value-sub').textContent = `${formatShortINR(startup.marketValue)} startup-listed valuation`;
+      document.getElementById('detail-story').textContent = startup.story;
+
+      // Website link
+      document.getElementById('detail-website-display').textContent = startup.website;
+      document.getElementById('detail-website-link').href = startup.website;
+
+      // Milestones
+      const msContainer = document.getElementById('detail-milestones');
+      msContainer.innerHTML = (startup.milestones || []).map(m => `
+        <span class="px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">✓ ${escapeHtml(m)}</span>
+      `).join('');
+
+      // Video
+      document.getElementById('update-video-url-input').value = startup.videoUrl && !startup.videoUrl.startsWith('blob:') ? startup.videoUrl : '';
+      renderVideoPlayer(startup);
+
+      // Reset Investor Range Slider to ₹15,000 minimum
+      setInvestmentPreset(15000, false);
+
+      document.getElementById('startup-detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      document.getElementById('startup-detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeStartupId = null;
+    }
+
+    async function applyUpdatedVideoUrl() {
+      if (!activeStartupId) return;
+      const url = document.getElementById('update-video-url-input').value.trim();
+      try {
+        const result = await apiRequest(
+          `/api/startups/${encodeURIComponent(activeStartupId)}/video/`,
+          'POST',
+          { video_url: url }
+        );
+        const startup = startups.find(s => s.id === activeStartupId);
+        if (startup) {
+          startup.videoUrl = result.video_url;
+          renderVideoPlayer(startup);
+        }
+        document.getElementById('update-video-url-input').value = result.video_url;
+        showToast('Video Link Updated', 'The pitch video link was saved.');
+      } catch (error) {
+        showToast('Video Link Not Saved', error.message, 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. ANIMATED INVESTMENT PRICING RANGE ENGINE (MIN ₹15,000 -> MAX ₹50L+)
+    // -------------------------------------------------------------------------
+    const sliderEl = document.getElementById('investment-range-slider');
+    const customInputEl = document.getElementById('inv-custom-amount');
+    const priceDisplayEl = document.getElementById('animated-price-display');
+    const progressFillEl = document.getElementById('slider-progress-fill');
+    const equityDisplayEl = document.getElementById('estimated-equity-display');
+    const tierBadgeEl = document.getElementById('investor-tier-badge');
+    const sparkContainerEl = document.getElementById('spark-container');
+
+    let lastSparkTime = 0;
+
+    function triggerPriceSpark(amount) {
+      const now = Date.now();
+      if (now - lastSparkTime < 140) return;
+      lastSparkTime = now;
+
+      const spark = document.createElement('span');
+      spark.className = 'price-spark absolute text-xs font-mono font-bold text-emerald-300 whitespace-nowrap';
+      spark.textContent = amount >= 1000000 ? '🔥 Lead Tier' : amount >= 250000 ? '⚡ Growth' : '✨ +₹';
+      sparkContainerEl.appendChild(spark);
+      setTimeout(() => spark.remove(), 650);
+    }
+
+    function updateInvestmentUI(rawVal, animateSpark = true) {
+      const val = Math.max(15000, Number(rawVal) || 15000);
+      const min = 15000;
+      const max = 5000000;
+      const clampedForSlider = Math.min(max, val);
+      const pct = ((clampedForSlider - min) / (max - min)) * 100;
+
+      sliderEl.value = clampedForSlider;
+      customInputEl.value = val;
+      progressFillEl.style.width = `${pct}%`;
+
+      // Animated pulse on price number
+      priceDisplayEl.textContent = formatINR(val);
+      priceDisplayEl.style.transform = 'scale(1.06)';
+      setTimeout(() => {
+        priceDisplayEl.style.transform = 'scale(1)';
+      }, 110);
+
+      // Update Tier Badge dynamically
+      if (val >= 2000000) {
+        tierBadgeEl.textContent = '👑 Lead Syndicate';
+        tierBadgeEl.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50 shadow-sm transition-all';
+      } else if (val >= 500000) {
+        tierBadgeEl.textContent = '🚀 Venture Partner';
+        tierBadgeEl.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/50 shadow-sm transition-all';
+      } else if (val >= 100000) {
+        tierBadgeEl.textContent = '💎 Micro-VC Backer';
+        tierBadgeEl.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-400/50 shadow-sm transition-all';
+      } else {
+        tierBadgeEl.textContent = '🌱 Angel Seed';
+        tierBadgeEl.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-sm transition-all';
+      }
+
+      // Calculate Estimated Equity against current startup's Market Value
+      const startup = startups.find(s => s.id === activeStartupId);
+      if (startup && startup.marketValue > 0) {
+        const equityPct = ((val / startup.marketValue) * 100).toFixed(3);
+        equityDisplayEl.textContent = `${equityPct}%`;
+      }
+
+      if (animateSpark) {
+        triggerPriceSpark(val);
+      }
+    }
+
+    sliderEl.addEventListener('input', (e) => {
+      updateInvestmentUI(e.target.value, true);
+    });
+
+    function syncSliderFromInput(val) {
+      updateInvestmentUI(val, false);
+    }
+
+    function setInvestmentPreset(amount, animateSpark = true) {
+      updateInvestmentUI(amount, animateSpark);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. SUBMIT INVESTOR & MENTOR OFFERS TO DJANGO
+    // -------------------------------------------------------------------------
+    async function submitInvestorOffer(event) {
+      event.preventDefault();
+      const startup = startups.find(s => s.id === activeStartupId);
+      if (!startup) return;
+
+      try {
+        const result = await apiRequest('/api/investor-offers/', 'POST', {
+          startup_id: startup.id,
+          investor_name: document.getElementById('inv-name').value.trim(),
+          email: document.getElementById('inv-email').value.trim(),
+          amount: Number(document.getElementById('inv-custom-amount').value),
+          phone: document.getElementById('inv-phone').value.trim(),
+          organization: document.getElementById('inv-organization').value.trim(),
+          message: document.getElementById('inv-message').value.trim()
+        });
+        document.getElementById('investor-form').reset();
+        setInvestmentPreset(15000, false);
+        showToast('Interest Submitted', result.message);
+      } catch (error) {
+        showToast('Submission Failed', error.message, 'error');
+      }
+    }
+
+    async function submitMentorOffer(event) {
+      event.preventDefault();
+      const startup = startups.find(s => s.id === activeStartupId);
+      if (!startup) return;
+
+      try {
+        const result = await apiRequest('/api/mentor-offers/', 'POST', {
+          startup_id: startup.id,
+          mentor_name: document.getElementById('men-name').value.trim(),
+          contact: document.getElementById('men-contact').value.trim(),
+          domain: document.getElementById('men-domain').value,
+          note: document.getElementById('men-note').value.trim(),
+          phone: document.getElementById('men-phone').value.trim(),
+          organization: document.getElementById('men-organization').value.trim(),
+          experience: document.getElementById('men-experience').value || null
+        });
+        document.getElementById('mentor-form').reset();
+        showToast('Mentor Offer Submitted', result.message, 'info');
+      } catch (error) {
+        showToast('Submission Failed', error.message, 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. AMBIENT PARTICLE NETWORK CANVAS BACKGROUND
+    // -------------------------------------------------------------------------
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(55, Math.floor((width * height) / 24000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.8
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(180, 35, 47, 0.22)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(180, 35, 47, ${0.12 * (1 - dist / 130)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        if (!document.hidden) requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) draw();
+      });
+      resize();
+      draw();
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        initAmbientCanvas();
+      }
+      apiRequest('/api/startups/')
+        .then(result => {
+          startups = result.startups;
+          updateTelemetryStats();
+          renderStartupGrid();
+        })
+        .catch(error => {
+          renderStartupGrid();
+          showToast('Could Not Load Startups', error.message, 'error');
+        });
+    });
+  </script>
+</body>
+</html>

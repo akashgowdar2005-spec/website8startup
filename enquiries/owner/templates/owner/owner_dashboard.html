@@ -1,0 +1,63 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Overview{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><h2>Your startup activity, at a glance.</h2><p>Live totals from founder applications, investor and mentor accounts, enquiries and public showcase analytics.</p></div>
+  <a class="button button-primary" href="{% url 'owner_startup_add' %}">+ Add startup</a>
+</section>
+<section class="metrics-grid" aria-label="Platform metrics">
+  <article class="metric-card"><span class="metric-label">Registered startups</span><strong>{{ startup_count }}</strong><span class="metric-note">All submissions</span></article>
+  <article class="metric-card"><span class="metric-label">Startup applications</span><strong>{{ application_count }}</strong><span class="metric-note"><a class="text-link" href="{% url 'owner_applications' %}">{{ applications_pending_count }} pending review</a></span></article>
+  <article class="metric-card"><span class="metric-label">Awaiting approval</span><strong>{{ pending_count }}</strong><span class="metric-note">Need your review</span></article>
+  <article class="metric-card"><span class="metric-label">Published startups</span><strong>{{ approved_count }}</strong><span class="metric-note">Visible on the site</span></article>
+  <article class="metric-card"><span class="metric-label">Investor interest</span><strong>{{ investor_count }}</strong><span class="metric-note">₹{{ investment_total|floatformat:0 }} total proposed</span></article>
+  <article class="metric-card"><span class="metric-label">Mentor interest</span><strong>{{ mentor_count }}</strong><span class="metric-note">Mentor submissions</span></article>
+  <article class="metric-card"><span class="metric-label">New enquiries</span><strong>{{ new_enquiry_count }}</strong><span class="metric-note">Not yet reviewed</span></article>
+  <article class="metric-card"><span class="metric-label">Investor accounts</span><strong>{{ investor_profile_count }}</strong><span class="metric-note"><a class="text-link" href="{% url 'owner_investor_registrations' %}">{{ pending_investor_profiles }} awaiting review</a></span></article>
+  <article class="metric-card"><span class="metric-label">Mentor accounts</span><strong>{{ mentor_profile_count }}</strong><span class="metric-note"><a class="text-link" href="{% url 'owner_mentor_registrations' %}">{{ pending_mentor_profiles }} awaiting review</a></span></article>
+  <article class="metric-card"><span class="metric-label">Unique showcase visitors</span><strong>{{ monthly_unique_views }}</strong><span class="metric-note">This month · {{ daily_unique_views }} today · {{ weekly_unique_views }} this week</span></article>
+</section>
+{% if active_publication_alerts %}
+<section class="panel recent-panel">
+  <div class="panel-heading"><div><h2>Publication queue alerts</h2><p>Approved applications approaching or past their publication deadline.</p></div><a class="text-link" href="{% url 'owner_applications_status' 'approved' %}">Review queue</a></div>
+  {% for alert in active_publication_alerts %}<div class="legacy-startup-row"><strong>{{ alert.application.startup_name }}</strong><span>{{ alert.alert_key|title }}</span><a class="text-link" href="{% url 'owner_application_detail' alert.application_id %}">Open application</a></div>{% endfor %}
+</section>
+{% endif %}
+<section class="dashboard-grid">
+  <article class="panel activity-panel">
+    <div class="panel-heading"><div><h2>Monthly activity</h2><p>Startup registrations and investor interest</p></div><div class="chart-legend"><span><i class="legend-startups"></i>Startups</span><span><i class="legend-investors"></i>Investors</span></div></div>
+    <div class="activity-chart" role="img" aria-label="Monthly startup registrations and investor interest for the last six months">
+      {% for month in monthly_activity %}
+        <div class="chart-month">
+          <div class="bar-pair">
+            <span class="chart-bar startups-bar" style="height: {{ month.startup_height }}%" title="{{ month.startups }} startup registrations"></span>
+            <span class="chart-bar investors-bar" style="height: {{ month.offer_height }}%" title="{{ month.offers }} investor submissions"></span>
+          </div>
+          <span class="chart-label">{{ month.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel top-startups-panel">
+    <div class="panel-heading"><div><h2>Most investor interest</h2><p>Startups with the most offers</p></div><a class="text-link" href="{% url 'owner_investors' %}">View all</a></div>
+    {% if top_startups %}
+      <div class="compact-list">
+        {% for startup in top_startups %}
+          <div class="compact-row"><div class="avatar">{{ startup.name|first|upper }}</div><div class="compact-details"><strong>{{ startup.name }}</strong><span>{{ startup.investor_count }} offer{{ startup.investor_count|pluralize }}</span></div><strong class="compact-value">₹{{ startup.investment_total|floatformat:0 }}</strong></div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">Investor offers will appear here when submitted.</div>
+    {% endif %}
+  </article>
+</section>
+<section class="panel recent-panel">
+  <div class="panel-heading"><div><h2>Latest enquiries</h2><p>Recent messages from the public site</p></div><a class="text-link" href="{% url 'owner_enquiries' %}">Manage enquiries</a></div>
+  {% if recent_enquiries %}
+    <div class="table-wrap"><table><thead><tr><th>Contact</th><th>Interest</th><th>Message</th><th>Status</th><th>Received</th></tr></thead><tbody>
+      {% for enquiry in recent_enquiries %}<tr><td><strong>{{ enquiry.name }}</strong><span class="table-secondary">{{ enquiry.email }}</span></td><td>{{ enquiry.get_interest_display }}</td><td class="message-cell">{{ enquiry.message|truncatechars:90 }}</td><td><span class="status-pill status-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span></td><td>{{ enquiry.created_at|date:"M j, Y" }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state">No enquiries received yet.</div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Startups{% endblock %}
+{% block page_heading %}Startups{% endblock %}
+{% block content %}
+<section class="section-toolbar">
+  <div><p class="section-intro">Review submissions, publish approved profiles and update startup details.</p></div>
+  <a class="button button-primary" href="{% url 'owner_startup_add' %}">+ Add startup</a>
+</section>
+<section class="panel">
+  <form class="search-form" method="get"><label for="startup-search">Search startups</label><input id="startup-search" type="search" name="q" value="{{ search }}" placeholder="Name, founder or category"><button class="button button-secondary" type="submit">Search</button>{% if search %}<a class="text-link" href="{% url 'owner_startups' %}">Clear</a>{% endif %}</form>
+  {% if page.object_list %}
+    <div class="table-wrap"><table><thead><tr><th>Startup</th><th>Founder account</th><th>Category</th><th>Market value</th><th>Created</th><th>Visibility</th><th>Manage</th></tr></thead><tbody>
+      {% for startup in page %}
+        <tr>
+          <td><strong>{{ startup.name }}</strong><span class="table-secondary">{{ startup.founders }}</span></td>
+          <td>{% if startup.owner %}{{ startup.owner.username }}{% else %}<span class="table-secondary">Unassigned</span>{% endif %}</td>
+          <td>{{ startup.category }}</td>
+          <td>₹{{ startup.market_value|floatformat:0 }}</td>
+          <td>{{ startup.created_at|date:"M j, Y" }}</td>
+          <td><span class="status-pill {% if startup.is_approved %}status-approved{% else %}status-new{% endif %}">{% if startup.is_approved %}Published{% else %}Pending{% endif %}</span></td>
+          <td class="actions-cell">
+            <a class="small-action" href="{% url 'owner_startup_edit' startup.public_id %}">Edit</a>
+            <form method="post" action="{% url 'owner_startup_approval' startup.public_id %}">{% csrf_token %}<input type="hidden" name="is_approved" value="{% if startup.is_approved %}false{% else %}true{% endif %}"><button class="small-action" type="submit">{% if startup.is_approved %}Unpublish{% else %}Publish{% endif %}</button></form>
+            <a class="small-action danger-link" href="{% url 'owner_startup_delete' startup.public_id %}">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state">{% if search %}No startups match that search.{% else %}No startups have been registered yet.{% endif %}</div>{% endif %}
+  {% include "owner/owner_pagination.html" %}
+</section>
+{% endblock %}

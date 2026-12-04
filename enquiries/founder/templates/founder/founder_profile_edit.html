@@ -1,0 +1,14 @@
+{% extends "founder/founder_base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block page_heading %}Edit profile{% endblock %}
+{% block content %}
+<section class="panel founder-form-panel">
+  <div class="panel-heading"><div><h2>Your founder profile</h2><p>Keep your account contact details up to date.</p></div></div>
+  <form method="post" class="owner-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {{ form.as_p }}
+    <div class="form-actions"><a class="button button-secondary" href="{% url 'founder_dashboard' %}">Cancel</a><button class="button button-primary" type="submit">Save profile</button></div>
+  </form>
+</section>
+{% endblock %}

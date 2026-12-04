@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ role|title }} dashboard | 80startup</title>
+  <style>
+    body{margin:0;background:#f7f8fb;color:#202633;font:16px/1.5 system-ui,sans-serif}.shell{max-width:1000px;margin:40px auto;padding:24px}.card{background:white;border:1px solid #e6e8ed;border-radius:16px;padding:22px;margin:16px 0}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#fff1d7;color:#714d00;font-size:13px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#9e1d2b}button{padding:9px 14px;border:0;border-radius:8px;background:#a61e2d;color:white}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div><p>80STARTUP / {{ role|upper }}</p><h1>Welcome, {{ profile.full_name }}</h1></div><form method="post" action="{% url role|add:'_logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></header>
+    <section class="card"><h2>Account status</h2><p><span class="badge">{{ profile.get_status_display }}</span></p>{% if profile.status == "pending_review" %}<p>Your account is awaiting owner review. You can continue tracking submitted offers here.</p>{% elif profile.status == "rejected" %}<p>Contact the site owner if you need help with your registration.</p>{% endif %}{% if profile.review_feedback %}<p><strong>Owner feedback:</strong> {{ profile.review_feedback }}</p>{% endif %}</section>
+    <section class="card"><h2>My startup connections</h2>
+      {% for offer in offers %}<article><h3>{{ offer.startup.name }} · {{ offer.created_at|date:"M j, Y" }}</h3>{% if role == "investor" %}<p>Investment interest: ₹{{ offer.amount|floatformat:0 }}</p><p>{{ offer.message|default:"No message added." }}</p>{% else %}<p>{{ offer.domain }}</p><p>{{ offer.note }}</p>{% endif %}<p>Status: {{ offer.get_status_display }}</p>{% if offer.owner_response %}<p><strong>Owner response:</strong> {{ offer.owner_response }}</p>{% endif %}</article><hr>{% empty %}<p>Your submitted startup connections will appear here.</p>{% endfor %}
+    </section>
+    <p><a href="{% url 'site' %}">Return to 80startup</a></p>
+  </main>
+</body>
+</html>

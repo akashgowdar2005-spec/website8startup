@@ -1,0 +1,15 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Investor interest{% endblock %}
+{% block page_heading %}Investor interest{% endblock %}
+{% block content %}
+<section class="section-toolbar"><p class="section-intro">Investor interest, profile registration and follow-up are managed in the owner console.</p><div><a class="button button-secondary" href="{% url 'owner_investor_registrations' %}">Investor registrations</a> <a class="button button-secondary" href="{% url 'owner_enquiries' %}">Unified enquiries</a></div></section>
+<section class="panel">
+  <form class="search-form" method="get"><label for="investor-search">Search offers</label><input id="investor-search" type="search" name="q" value="{{ search }}" placeholder="Investor, email or startup"><button class="button button-secondary" type="submit">Search</button>{% if search %}<a class="text-link" href="{% url 'owner_investors' %}">Clear</a>{% endif %}</form>
+  {% if page.object_list %}
+    <div class="table-wrap"><table><thead><tr><th>Investor</th><th>Startup</th><th>Proposed amount</th><th>Estimated equity</th><th>Received</th></tr></thead><tbody>
+      {% for offer in page %}<tr><td><strong>{{ offer.investor_name }}</strong><a class="table-secondary email-link" href="mailto:{{ offer.email }}">{{ offer.email }}</a>{% if offer.phone %}<span class="table-secondary">{{ offer.phone }}</span>{% endif %}{% if offer.organization %}<span class="table-secondary">{{ offer.organization }}</span>{% endif %}</td><td>{{ offer.startup.name }}</td><td>₹{{ offer.amount|floatformat:0 }}</td><td>{{ offer.estimated_equity|floatformat:3 }}%</td><td><span class="status-pill status-{{ offer.status }}">{{ offer.get_status_display }}</span><br>{{ offer.created_at|date:"M j, Y" }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state">{% if search %}No investor offers match that search.{% else %}No investor offers received yet.{% endif %}</div>{% endif %}
+  {% include "owner/owner_pagination.html" %}
+</section>
+{% endblock %}

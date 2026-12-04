@@ -1,0 +1,14 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}{% if startup %}Edit startup{% else %}Add startup{% endif %}{% endblock %}
+{% block page_heading %}{% if startup %}Edit startup{% else %}Add startup{% endif %}{% endblock %}
+{% block content %}
+<section class="form-panel panel">
+  <div class="panel-heading"><div><h2>{% if startup %}Update {{ startup.name }}{% else %}Create a startup profile{% endif %}</h2><p>{% if startup %}Existing visibility is preserved.{% else %}New owner-created profiles are published as soon as they are saved.{% endif %}</p></div></div>
+  <form method="post" class="owner-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {{ form.as_p }}
+    <div class="form-actions"><a class="button button-secondary" href="{% url 'owner_startups' %}">Cancel</a><button class="button button-primary" type="submit">Save startup</button></div>
+  </form>
+</section>
+{% endblock %}

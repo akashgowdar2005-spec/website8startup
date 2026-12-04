@@ -1,0 +1,16 @@
+{% extends "founder/founder_base.html" %}
+{% block title %}Messages{% endblock %}
+{% block page_heading %}Messages{% endblock %}
+{% block content %}
+<section class="panel submissions-panel">
+  <div class="panel-heading"><div><h2>Messages from the owner</h2><p>Private review updates and guidance for your applications.</p></div></div>
+  {% for message in messages_for_founder %}
+    <article class="submission-card">
+      <div class="submission-content">
+        <div class="submission-heading"><div><h3>{{ message.application.startup_name|default:"Startup application" }}</h3><p>{{ message.created_at|date:"M j, Y · H:i" }}</p></div><span class="status-pill status-{{ message.application.status }}">{{ message.application.get_status_display }}</span></div>
+        <p>{{ message.message|linebreaksbr }}</p>
+      </div>
+    </article>
+  {% empty %}<div class="empty-state">You have no messages yet.</div>{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ role|title }} sign in | 80startup</title>
+  <style>
+    body{margin:0;background:#f7f8fb;color:#202633;font:16px/1.5 system-ui,sans-serif}.card{max-width:440px;margin:8vh auto;padding:32px;background:#fff;border:1px solid #e6e8ed;border-radius:18px;box-shadow:0 16px 48px #20263312}h1{margin-top:0;color:#9e1d2b}label{display:block;font-weight:650;margin:16px 0 6px}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cfd3dc;border-radius:9px}button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:9px;background:#a61e2d;color:white;font-weight:700;cursor:pointer}.errorlist{color:#a61e2d}.links{margin-top:18px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>{{ role|title }} portal</h1>
+    <p>Sign in to follow your submissions and messages.</p>
+    {% if messages %}{% for message in messages %}<p>{{ message }}</p>{% endfor %}{% endif %}
+    <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+      {% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}{% endfor %}
+      <button type="submit">Sign in</button>
+    </form>
+    <p class="links">New here? <a href="{{ register_url }}">Create an account</a></p>
+    <p><a href="{% url 'site' %}">Back to 80startup</a></p>
+  </main>
+</body>
+</html>

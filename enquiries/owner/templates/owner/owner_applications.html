@@ -1,0 +1,35 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Startup Registrations{% endblock %}
+{% block page_heading %}Startup Registrations{% endblock %}
+{% block content %}
+<section class="section-toolbar"><div><p class="section-intro">Review private startup submissions. Approving a submission publishes it immediately and notifies its founder.</p></div></section>
+<nav class="application-tabs" aria-label="Filter startup applications">
+  {% for tab in tabs %}
+    {% if tab.0 == "all" %}
+      <a class="{% if active_status == tab.0 %}active{% endif %}" href="{% url 'owner_applications' %}">{{ tab.1 }}</a>
+    {% else %}
+      <a class="{% if active_status == tab.0 %}active{% endif %}" href="{% url 'owner_applications_status' tab.0 %}">{{ tab.1 }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>
+<section class="panel">
+  {% if page.object_list %}
+    <div class="table-wrap"><table><thead><tr><th>Startup</th><th>Founder</th><th>Submitted</th><th>Category</th><th>Funding</th><th>Status</th><th>Review</th></tr></thead><tbody>
+      {% for application in page %}
+        <tr>
+          <td><strong>{{ application.startup_name|default:"Untitled draft" }}</strong><span class="table-secondary">{{ application.tagline }}</span></td>
+          <td>{% if application.founder_profile %}{{ application.founder_profile.full_name }}<span class="table-secondary">{{ application.founder_profile.email }}</span>{% else %}<span class="table-secondary">Legacy submission</span>{% endif %}</td>
+          <td>{% if application.submitted_at %}{{ application.submitted_at|date:"M j, Y" }}{% else %}—{% endif %}</td>
+          <td>{{ application.category|default:"—" }}</td>
+          <td>{% if application.funding_requirement %}₹{{ application.funding_requirement|floatformat:0 }}{% else %}—{% endif %}</td>
+          <td><span class="status-pill status-{{ application.status }}">{{ application.get_status_display }}</span></td>
+          <td><a class="small-action" href="{% url 'owner_application_detail' application.pk %}">Review details</a></td>
+        </tr>
+      {% endfor %}
+    </tbody></table></div>
+  {% else %}
+    <div class="empty-state">No applications in this view yet.</div>
+  {% endif %}
+  {% include "owner/owner_pagination.html" %}
+</section>
+{% endblock %}

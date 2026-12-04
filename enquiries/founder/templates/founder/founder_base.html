@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Founder Dashboard{% endblock %} | 80startup</title>
+  <link rel="stylesheet" href="{% static 'owner/owner_dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'founder/founder_dashboard.css' %}">
+</head>
+<body>
+  <div class="owner-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'founder_dashboard' %}"><span class="brand-mark">80</span><span>startup<small>FOUNDER DASHBOARD</small></span></a>
+      <nav class="main-nav" aria-label="Founder navigation">
+        <a class="{% if request.resolver_match.url_name == 'founder_dashboard' %}active{% endif %}" href="{% url 'founder_dashboard' %}"><span aria-hidden="true">⌂</span>Overview</a>
+        <a class="{% if request.resolver_match.url_name == 'founder_application_add' or request.resolver_match.url_name == 'founder_application_edit' %}active{% endif %}" href="{% url 'founder_application_add' %}"><span aria-hidden="true">＋</span>Submit Startup</a>
+        <a href="{% url 'founder_dashboard' %}#submissions"><span aria-hidden="true">◈</span>My Submissions</a>
+        <a href="{% url 'founder_dashboard' %}#submissions"><span aria-hidden="true">◷</span>Application Status</a>
+        <a href="{% url 'founder_dashboard' %}#investor-interest"><span aria-hidden="true">₹</span>Investor Interest</a>
+        <a href="{% url 'founder_dashboard' %}#mentor-interest"><span aria-hidden="true">✦</span>Mentor Interest</a>
+        <a href="{% url 'founder_dashboard' %}#startup-performance"><span aria-hidden="true">▥</span>Startup Performance</a>
+        <a class="{% if request.resolver_match.url_name == 'founder_messages' %}active{% endif %}" href="{% url 'founder_messages' %}"><span aria-hidden="true">✉</span>Messages{% if unread_message_count %}<strong class="status-pill status-pending">{{ unread_message_count }}</strong>{% endif %}</a>
+        <a class="{% if request.resolver_match.url_name == 'founder_profile_edit' %}active{% endif %}" href="{% url 'founder_profile_edit' %}"><span aria-hidden="true">◎</span>Edit Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="admin-link" href="{% url 'site' %}" target="_blank" rel="noopener">View public site</a>
+        <form method="post" action="{% url 'founder_logout' %}">{% csrf_token %}<button class="logout-button" type="submit">Sign out</button></form>
+        <span class="signed-in">Signed in as {{ request.user.email }}</span>
+      </div>
+    </aside>
+    <main class="main-content founder-content">
+      <header class="topbar">
+        <div><span class="eyebrow">80STARTUP / FOUNDER</span><h1>{% block page_heading %}Overview{% endblock %}</h1></div>
+        <span class="founder-profile-name">{{ request.user.founder_profile.full_name }}</span>
+      </header>
+      {% if messages %}
+        <div class="message-stack" aria-live="polite">
+          {% for message in messages %}<div class="notice notice-{{ message.tags }}">{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

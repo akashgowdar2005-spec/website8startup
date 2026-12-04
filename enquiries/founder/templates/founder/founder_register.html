@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register Your Startup | 80startup</title>
+  <link rel="stylesheet" href="{% static 'owner/owner_dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'founder/founder_dashboard.css' %}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand login-brand" href="{% url 'home' %}"><span class="brand-mark">80</span><span>startup<small>FOUNDER REGISTRATION</small></span></a>
+    <p class="eyebrow">GET STARTED</p>
+    <h1>Register Your Startup</h1>
+    <p class="login-copy">Create your founder account and startup draft. You’ll go directly to your dashboard after registration.</p>
+    {% if messages %}<div class="message-stack" aria-live="polite">{% for message in messages %}<div class="notice notice-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <form method="post" class="login-form founder-register-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {% if field.name == "password1" or field.name == "password2" %}
+          <div class="password-control">{{ field }}<button class="password-toggle" type="button" data-password-toggle="{{ field.id_for_label }}" aria-label="Show password">Show</button></div>
+        {% else %}
+          {{ field }}
+        {% endif %}
+        {% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}
+        {% if field.errors %}<div class="form-errors" role="alert">{{ field.errors }}</div>{% endif %}
+      {% endfor %}
+      <button class="button button-primary login-submit" type="submit"><span class="button-spinner" aria-hidden="true"></span><span class="button-label">Create founder account</span></button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{% url 'founder_login' %}">Sign in</a></p>
+  </main>
+  <script>
+    document.querySelectorAll("[data-password-toggle]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        const showPassword = input.type === "password";
+        input.type = showPassword ? "text" : "password";
+        button.textContent = showPassword ? "Hide" : "Show";
+        button.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+      });
+    });
+    document.querySelector(".founder-register-form").addEventListener("submit", function (event) {
+      const form = event.currentTarget;
+      if (!form.checkValidity()) return;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.classList.add("is-loading");
+      button.querySelector(".button-label").textContent = "Creating account…";
+    });
+  </script>
+</body>
+</html>

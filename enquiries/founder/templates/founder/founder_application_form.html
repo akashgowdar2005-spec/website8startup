@@ -1,0 +1,33 @@
+{% extends "founder/founder_base.html" %}
+{% block title %}{% if application %}Edit application{% else %}Submit startup{% endif %}{% endblock %}
+{% block page_heading %}{% if application %}Startup application{% else %}Submit startup{% endif %}{% endblock %}
+{% block content %}
+<section class="panel founder-form-panel">
+  <div class="panel-heading"><div><h2>{% if application %}{{ application.startup_name|default:"Complete your application" }}{% else %}Tell us about your startup{% endif %}</h2><p>Save a private draft, or submit the complete application for owner review.</p></div></div>
+  <form method="post" enctype="multipart/form-data" class="owner-form application-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <p class="{% if field.name == 'remove_images' %}checkbox-form-field{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+        {% if field.errors %}<span class="form-errors" role="alert">{{ field.errors }}</span>{% endif %}
+      </p>
+    {% endfor %}
+    {% if application and application.images.all %}
+      <div class="application-gallery"><strong>Current startup images</strong><div>
+        {% for image in application.images.all %}
+          <figure><img src="{% url 'founder_application_image' image.pk %}" alt="{{ image.caption|default:application.startup_name }}"><figcaption>{{ image.caption|default:"Startup image" }}</figcaption></figure>
+        {% endfor %}
+      </div></div>
+    {% endif %}
+    <div class="application-form-note">A valid PDF pitch deck, a logo, and at least one startup image are required before submission. Drafts may be incomplete.</div>
+    <div class="form-actions">
+      <a class="button button-secondary" href="{% url 'founder_dashboard' %}">Cancel</a>
+      <button class="button button-secondary" type="submit" name="action" value="draft">Save draft</button>
+      <button class="button button-primary" type="submit" name="action" value="submit">Submit for review</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

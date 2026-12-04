@@ -1,0 +1,196 @@
+{% extends "founder/founder_base.html" %}
+{% block title %}Founder Dashboard{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><h2>Welcome, {{ profile.full_name }}</h2><p>Complete your application and follow every review update in one place.</p></div>
+  <a class="button button-primary" href="{% url 'founder_application_add' %}">+ Submit startup</a>
+</section>
+<section class="metrics-grid founder-metrics" aria-label="Founder dashboard metrics">
+  <article class="metric-card"><span class="metric-label">Total Startup Visitors</span><strong>{{ visitor_count }}</strong><span class="metric-note">Unique browsers across published startups</span></article>
+  <article class="metric-card"><span class="metric-label">Startup Page Views</span><strong>{{ page_view_count }}</strong><span class="metric-note">Recorded profile opens</span></article>
+  <article class="metric-card"><span class="metric-label">Interested Investors</span><strong>{{ investor_count }}</strong><span class="metric-note">Unique investor contact addresses</span></article>
+  <article class="metric-card"><span class="metric-label">Interested Mentors</span><strong>{{ mentor_count }}</strong><span class="metric-note">Unique mentor contact addresses</span></article>
+  <article class="metric-card"><span class="metric-label">Investor Enquiries</span><strong>{{ investor_enquiry_count }}</strong><span class="metric-note">Submitted investment interests</span></article>
+  <article class="metric-card"><span class="metric-label">Mentor Enquiries</span><strong>{{ mentor_enquiry_count }}</strong><span class="metric-note">Submitted mentorship offers</span></article>
+  <article class="metric-card"><span class="metric-label">Total Contact Requests</span><strong>{{ total_contact_requests }}</strong><span class="metric-note">Enquiries with contact details</span></article>
+</section>
+<section class="founder-privacy-note">Investor and mentor contact details are private to you and the site owner. Analytics include only your published startups and are calculated from recorded profile views and submitted enquiries.</section>
+<section class="panel submissions-panel" id="startup-performance">
+  <div class="panel-heading"><div><h2>Startup Performance</h2><p>Real visitor and enquiry activity for your published startups.</p></div></div>
+  <div class="engagement-summary">
+    <article><span>Unique visitors</span><strong>{{ visitor_today }} today</strong><small>{{ visitor_week }} in 7 days · {{ visitor_month }} this month</small></article>
+    <article><span>Profile page views</span><strong>{{ page_view_today }} today</strong><small>{{ page_view_week }} in 7 days · {{ page_view_month }} this month</small></article>
+    <article><span>Investor enquiries</span><strong>{{ investor_today }} today</strong><small>{{ investor_week }} in 7 days · {{ investor_month }} this month</small></article>
+    <article><span>Mentor enquiries</span><strong>{{ mentor_today }} today</strong><small>{{ mentor_week }} in 7 days · {{ mentor_month }} this month</small></article>
+  </div>
+  <div class="engagement-chart-toolbar">
+    <div class="chart-period-controls" role="group" aria-label="Chart time period">
+      <button type="button" class="chart-control is-active" data-period-toggle="daily" aria-pressed="true">Daily</button>
+      <button type="button" class="chart-control" data-period-toggle="monthly" aria-pressed="false">Monthly</button>
+    </div>
+    <div class="chart-series-controls" role="group" aria-label="Toggle chart series">
+      <button type="button" class="chart-series is-active" data-series-toggle="page_views" aria-pressed="true">Page views</button>
+      <button type="button" class="chart-series is-active" data-series-toggle="visitors" aria-pressed="true">Visitors</button>
+      <button type="button" class="chart-series is-active" data-series-toggle="investors" aria-pressed="true">Investors</button>
+      <button type="button" class="chart-series is-active" data-series-toggle="mentors" aria-pressed="true">Mentors</button>
+    </div>
+  </div>
+  <div class="engagement-chart" data-chart-period="daily" aria-label="Daily startup engagement chart">
+    {% for point in daily_engagement %}
+      <div class="engagement-column" title="{{ point.full_label }}: {{ point.page_views }} page views, {{ point.visitors }} unique visitors, {{ point.investors }} investor enquiries, {{ point.mentors }} mentor enquiries">
+        <div class="engagement-bars">
+          <span class="engagement-bar bar-page_views" style="height: {{ point.page_views_height }}%" aria-label="{{ point.page_views }} page views"></span>
+          <span class="engagement-bar bar-visitors" style="height: {{ point.visitors_height }}%" aria-label="{{ point.visitors }} visitors"></span>
+          <span class="engagement-bar bar-investors" style="height: {{ point.investors_height }}%" aria-label="{{ point.investors }} investor enquiries"></span>
+          <span class="engagement-bar bar-mentors" style="height: {{ point.mentors_height }}%" aria-label="{{ point.mentors }} mentor enquiries"></span>
+        </div><span class="engagement-label">{{ point.label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="engagement-chart" data-chart-period="monthly" hidden aria-label="Monthly startup engagement chart">
+    {% for point in monthly_engagement %}
+      <div class="engagement-column" title="{{ point.full_label }}: {{ point.page_views }} page views, {{ point.visitors }} unique visitors, {{ point.investors }} investor enquiries, {{ point.mentors }} mentor enquiries">
+        <div class="engagement-bars">
+          <span class="engagement-bar bar-page_views" style="height: {{ point.page_views_height }}%" aria-label="{{ point.page_views }} page views"></span>
+          <span class="engagement-bar bar-visitors" style="height: {{ point.visitors_height }}%" aria-label="{{ point.visitors }} visitors"></span>
+          <span class="engagement-bar bar-investors" style="height: {{ point.investors_height }}%" aria-label="{{ point.investors }} investor enquiries"></span>
+          <span class="engagement-bar bar-mentors" style="height: {{ point.mentors_height }}%" aria-label="{{ point.mentors }} mentor enquiries"></span>
+        </div><span class="engagement-label">{{ point.label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="panel-heading startup-performance-heading"><div><h3>By startup</h3><p>Unique visitors and enquiry activity by profile.</p></div></div>
+  {% for item in startup_analytics %}
+    <div class="startup-performance-row">
+      <strong>{{ item.startup.name }}</strong>
+      <span>{{ item.page_views }} page views · {{ item.visitors }} unique visitors</span>
+      <span>Investor: {{ item.investors }} interested · {{ item.investor_enquiries }} enquiries</span>
+      <span>Mentor: {{ item.mentors }} interested · {{ item.mentor_enquiries }} enquiries</span>
+      <small>Views today / 7d / month: {{ item.today }} / {{ item.week }} / {{ item.month }}</small>
+      <small>Page views today / 7d / month: {{ item.page_view_today }} / {{ item.page_view_week }} / {{ item.page_view_month }}</small>
+      <small>Investor enquiries today / 7d / month: {{ item.investor_today }} / {{ item.investor_week }} / {{ item.investor_month }}</small>
+      <small>Mentor enquiries today / 7d / month: {{ item.mentor_today }} / {{ item.mentor_week }} / {{ item.mentor_month }}</small>
+    </div>
+  {% empty %}<div class="empty-state">Analytics unlock when the owner publishes one of your startups.</div>{% endfor %}
+</section>
+<section class="panel submissions-panel" id="investor-interest">
+  <div class="panel-heading"><div><h2>Investor Interest</h2><p>Actual investor enquiries for your published startups · ₹{{ investment_total|floatformat:0 }} total proposed.</p></div></div>
+  <div class="engagement-summary compact">
+    <article><span>Today</span><strong>{{ investor_today }}</strong></article>
+    <article><span>Last 7 days</span><strong>{{ investor_week }}</strong></article>
+    <article><span>This month</span><strong>{{ investor_month }}</strong></article>
+  </div>
+  {% for offer in investor_offers %}
+    <article class="submission-card">
+      <div class="submission-content">
+        <div class="submission-heading"><div><h3>{{ offer.investor_name }} · {{ offer.startup.name }}</h3><p>{% if offer.organization %}{{ offer.organization }} · {% endif %}<a href="mailto:{{ offer.email }}">{{ offer.email }}</a>{% if offer.phone %} · {{ offer.phone }}{% endif %}</p></div><span class="status-pill status-{{ offer.status }}">{{ offer.get_status_display }}</span></div>
+        <p>Investment interest: ₹{{ offer.amount|floatformat:0 }} · Estimated equity {{ offer.estimated_equity }}% · Enquiry {{ offer.created_at|date:"M j, Y H:i" }}</p>
+        {% if offer.message %}<p><strong>Message:</strong> {{ offer.message }}</p>{% else %}<p class="activity-muted">No message provided.</p>{% endif %}
+        {% if offer.owner_response %}<p class="founder-feedback"><strong>Owner response</strong><br>{{ offer.owner_response }}</p>{% endif %}
+        {% if offer.founder_response %}<p class="founder-feedback"><strong>Your latest reply</strong><br>{{ offer.founder_response }}</p>{% endif %}
+        <form method="post" action="{% url 'founder_offer_response' 'investor' offer.pk %}" class="inline-status-form">{% csrf_token %}<label for="investor-reply-{{ offer.pk }}">Reply</label><textarea id="investor-reply-{{ offer.pk }}" name="response" maxlength="3000" rows="2" required></textarea><button class="button button-secondary" type="submit">Send reply</button></form>
+      </div>
+    </article>
+  {% empty %}<div class="empty-state">Investor enquiries will appear here after a visitor submits investment interest for a published startup.</div>{% endfor %}
+</section>
+<section class="panel submissions-panel" id="mentor-interest">
+  <div class="panel-heading"><div><h2>Mentor Interest</h2><p>Actual mentorship enquiries for your published startups.</p></div></div>
+  <div class="engagement-summary compact">
+    <article><span>Today</span><strong>{{ mentor_today }}</strong></article>
+    <article><span>Last 7 days</span><strong>{{ mentor_week }}</strong></article>
+    <article><span>This month</span><strong>{{ mentor_month }}</strong></article>
+  </div>
+  {% for offer in mentor_offers %}
+    <article class="submission-card">
+      <div class="submission-content">
+        <div class="submission-heading"><div><h3>{{ offer.mentor_name }} · {{ offer.startup.name }}</h3><p>{% if offer.organization %}{{ offer.organization }} · {% endif %}{{ offer.contact }}{% if offer.phone %} · {{ offer.phone }}{% endif %}</p></div><span class="status-pill status-{{ offer.status }}">{{ offer.get_status_display }}</span></div>
+        <p>Expertise: {{ offer.domain }} · Experience: {% if offer.experience != None %}{{ offer.experience }} years{% else %}Not provided{% endif %} · Enquiry {{ offer.created_at|date:"M j, Y H:i" }}</p>
+        <p><strong>Mentorship message:</strong> {{ offer.note }}</p>
+        {% if offer.owner_response %}<p class="founder-feedback"><strong>Owner response</strong><br>{{ offer.owner_response }}</p>{% endif %}
+        {% if offer.founder_response %}<p class="founder-feedback"><strong>Your latest reply</strong><br>{{ offer.founder_response }}</p>{% endif %}
+        <form method="post" action="{% url 'founder_offer_response' 'mentor' offer.pk %}" class="inline-status-form">{% csrf_token %}<label for="mentor-reply-{{ offer.pk }}">Reply</label><textarea id="mentor-reply-{{ offer.pk }}" name="response" maxlength="3000" rows="2" required></textarea><button class="button button-secondary" type="submit">Send reply</button></form>
+      </div>
+    </article>
+  {% empty %}<div class="empty-state">Mentor enquiries will appear here after a visitor submits a mentorship offer for a published startup.</div>{% endfor %}
+</section>
+<section class="panel submissions-panel">
+  <div class="panel-heading"><div><h2>Latest enquiries</h2><p>Recent investor and mentor activity across your published startups.</p></div></div>
+  {% for activity in recent_activities %}
+    <div class="activity-row">
+      <div><strong>{{ activity.name }}</strong><span>{{ activity.kind }} · {{ activity.startup }} · {{ activity.summary }}</span></div>
+      <div><span class="status-pill">{{ activity.status }}</span><small>{{ activity.created_at|date:"M j, Y H:i" }}</small></div>
+    </div>
+  {% empty %}<div class="empty-state">New enquiries will appear here when investors or mentors contact you.</div>{% endfor %}
+</section>
+<section class="panel submissions-panel" id="submissions">
+  <div class="panel-heading"><div><h2>My submissions</h2><p>Only you and the site owner can view these application details.</p></div></div>
+  {% if applications %}
+    <div class="submission-list">
+      {% for application in applications %}
+        <article class="submission-card">
+          {% if application.logo %}
+            <img class="submission-logo" src="{% url 'founder_application_file' application.pk 'logo' %}" alt="{{ application.startup_name }} logo">
+          {% else %}
+            <div class="submission-logo submission-logo-placeholder" aria-hidden="true">{{ application.startup_name|first|upper|default:"8" }}</div>
+          {% endif %}
+          <div class="submission-content">
+            <div class="submission-heading">
+              <div><span class="status-pill status-{{ application.status }}">{{ application.get_status_display }}</span><h3>{{ application.startup_name|default:"Untitled startup draft" }}</h3><p>{{ application.tagline|default:application.category }}</p></div>
+              {% if application.status == "draft" or application.status == "changes_requested" %}
+                <a class="button button-secondary" href="{% url 'founder_application_edit' application.pk %}">Edit application</a>
+              {% endif %}
+            </div>
+            {% if application.admin_feedback %}<div class="founder-feedback"><strong>Feedback from the owner</strong><p>{{ application.admin_feedback }}</p></div>{% endif %}
+            <div class="submission-meta">
+              <span>Updated {{ application.updated_at|date:"M j, Y" }}</span>
+              {% if application.submitted_at %}<span>Submitted {{ application.submitted_at|date:"M j, Y" }}</span>{% endif %}
+              {% if application.status == "published" and application.public_startup %}<a href="{% url 'site' %}#startups" target="_blank" rel="noopener">View public showcase ↗</a>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">You have no applications yet. Start a draft whenever you are ready.</div>
+    <div class="empty-action"><a class="button button-primary" href="{% url 'founder_application_add' %}">Create your first application</a></div>
+  {% endif %}
+</section>
+{% if legacy_startups %}
+  <section class="panel founder-legacy-panel">
+    <div class="panel-heading"><div><h2>Previously linked startups</h2><p>These legacy profiles remain read-only while you submit new applications through this portal.</p></div></div>
+    {% for startup in legacy_startups %}<div class="legacy-startup-row"><strong>{{ startup.name }}</strong><span class="status-pill {% if startup.is_approved %}status-approved{% else %}status-pending{% endif %}">{% if startup.is_approved %}Published{% else %}Pending{% endif %}</span></div>{% endfor %}
+  </section>
+{% endif %}
+<script>
+  (function () {
+    const periodButtons = document.querySelectorAll("[data-period-toggle]");
+    const charts = document.querySelectorAll("[data-chart-period]");
+    periodButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const period = button.dataset.periodToggle;
+        periodButtons.forEach(function (item) {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        charts.forEach(function (chart) {
+          chart.hidden = chart.dataset.chartPeriod !== period;
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-series-toggle]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const series = button.dataset.seriesToggle;
+        const active = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("is-active", active);
+        document.querySelectorAll(".bar-" + series).forEach(function (bar) {
+          bar.hidden = !active;
+        });
+      });
+    });
+  })();
+</script>
+{% endblock %}

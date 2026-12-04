@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Founder Login | 80startup</title>
+  <link rel="stylesheet" href="{% static 'owner/owner_dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'founder/founder_dashboard.css' %}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand login-brand" href="{% url 'home' %}"><span class="brand-mark">80</span><span>startup<small>FOUNDER LOGIN</small></span></a>
+    <p class="eyebrow">YOUR STARTUP, YOUR PROGRESS</p>
+    <h1>Founder Login</h1>
+    <p class="login-copy">Sign in to complete applications and track their review status.</p>
+    {% if messages %}<div class="message-stack" aria-live="polite">{% for message in messages %}<div class="notice notice-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% if form.username.errors %}<div class="form-errors" role="alert">{{ form.username.errors }}</div>{% endif %}
+      <label for="{{ form.username.id_for_label }}">Registered Email Address</label>
+      {{ form.username }}
+      {% if form.password.errors %}<div class="form-errors" role="alert">{{ form.password.errors }}</div>{% endif %}
+      <label for="{{ form.password.id_for_label }}">Password</label>
+      <div class="password-control">
+        {{ form.password }}
+        <button class="password-toggle" type="button" data-password-toggle="{{ form.password.id_for_label }}" aria-label="Show password">Show</button>
+      </div>
+      <label class="remember-me" for="{{ form.remember_me.id_for_label }}">{{ form.remember_me }}<span>Remember Me</span></label>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button button-primary login-submit" type="submit"><span class="button-spinner" aria-hidden="true"></span><span class="button-label">Login</span></button>
+      <a class="forgot-password-link" href="{% url 'founder_password_reset' %}">Forgot password?</a>
+    </form>
+    <p class="auth-switch">New to 80startup? <a href="{% url 'founder_register' %}">Register Your Startup</a></p>
+    <a class="login-back" href="{% url 'home' %}">← Back to 80startup</a>
+  </main>
+  <script>
+    document.querySelectorAll("[data-password-toggle]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        const showPassword = input.type === "password";
+        input.type = showPassword ? "text" : "password";
+        button.textContent = showPassword ? "Hide" : "Show";
+        button.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+      });
+    });
+    document.querySelector(".login-form").addEventListener("submit", function (event) {
+      const form = event.currentTarget;
+      if (!form.checkValidity()) return;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.classList.add("is-loading");
+      button.querySelector(".button-label").textContent = "Signing in…";
+    });
+  </script>
+</body>
+</html>

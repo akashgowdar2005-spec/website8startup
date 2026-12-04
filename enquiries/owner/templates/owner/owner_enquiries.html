@@ -1,0 +1,21 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Enquiries{% endblock %}
+{% block page_heading %}Enquiries{% endblock %}
+{% block content %}
+<section class="section-toolbar"><p class="section-intro">A unified inbox for website enquiries, investor offers and mentor offers. Assign a staff member, update status and save a reply.</p></section>
+<section class="panel">
+  <form class="search-form" method="get"><label for="enquiry-search">Search enquiries</label><input id="enquiry-search" type="search" name="q" value="{{ search }}" placeholder="Name, email or message"><button class="button button-secondary" type="submit">Search</button>{% if search %}<a class="text-link" href="{% url 'owner_enquiries' %}">Clear</a>{% endif %}</form>
+  {% if enquiry_rows %}
+    <div class="table-wrap"><table><thead><tr><th>Contact</th><th>Startup / interest</th><th>Message</th><th>Follow-up</th><th>Received</th></tr></thead><tbody>
+      {% for row in enquiry_rows %}<tr>
+        <td><strong>{{ row.name }}</strong><a class="table-secondary email-link" href="mailto:{{ row.email }}">{{ row.email }}</a>{% if row.phone %}<span class="table-secondary">{{ row.phone }}</span>{% endif %}{% if row.organization %}<span class="table-secondary">{{ row.organization }}</span>{% endif %}</td>
+        <td>{{ row.startup_name|default:"—" }}<span class="table-secondary">{{ row.interest }}</span></td>
+        <td class="message-cell">{{ row.message }}{% if row.record.owner_response %}<p><strong>Saved response:</strong> {{ row.record.owner_response }}</p>{% endif %}{% if row.kind == "investor" and row.record.founder_response %}<p><strong>Founder reply:</strong> {{ row.record.founder_response }}</p>{% endif %}{% if row.kind == "mentor" and row.record.founder_response %}<p><strong>Founder reply:</strong> {{ row.record.founder_response }}</p>{% endif %}</td>
+        <td><span class="status-pill status-{{ row.status }}">{{ row.status_label }}</span><form method="post" action="{% url 'owner_enquiry_follow_up' row.kind row.record.pk %}" class="inline-status-form">{% csrf_token %}{{ row.form.status }}{{ row.form.assigned_to }}{{ row.form.owner_response }}<button class="small-action" type="submit">Save follow-up</button></form></td>
+        <td>{{ row.created_at|date:"M j, Y" }}</td>
+      </tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state">{% if search %}No enquiries match that search.{% else %}No enquiries received yet.{% endif %}</div>{% endif %}
+  {% include "owner/owner_pagination.html" %}
+</section>
+{% endblock %}

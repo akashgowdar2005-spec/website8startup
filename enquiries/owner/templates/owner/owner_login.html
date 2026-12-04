@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner sign in | 80startup</title>
+  <link rel="stylesheet" href="{% static 'owner/owner_dashboard.css' %}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand login-brand" href="{% url 'site' %}"><span class="brand-mark">80</span><span>startup<small>OWNER CONSOLE</small></span></a>
+    <p class="eyebrow">PRIVATE SITE MANAGEMENT</p>
+    <h1>Welcome back</h1>
+    <p class="login-copy">Sign in with the superuser account for this site.</p>
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% if form.username.errors %}<div class="form-errors" role="alert">{{ form.username.errors }}</div>{% endif %}
+      <label for="{{ form.username.id_for_label }}">Username</label>
+      {{ form.username }}
+      {% if form.password.errors %}<div class="form-errors" role="alert">{{ form.password.errors }}</div>{% endif %}
+      <label for="{{ form.password.id_for_label }}">Password</label>
+      {{ form.password }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button button-primary login-submit" type="submit">Sign in securely</button>
+    </form>
+    <a class="login-back" href="{% url 'site' %}">← Back to 80startup</a>
+  </main>
+</body>
+</html>

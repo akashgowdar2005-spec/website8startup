@@ -1,0 +1,56 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Review {{ application.startup_name }}{% endblock %}
+{% block page_heading %}Startup Review{% endblock %}
+{% block content %}
+<section class="section-toolbar">
+  <div><p class="section-intro"><a class="text-link" href="{% url 'owner_applications' %}">← Startup Registrations</a></p></div>
+  <span class="status-pill status-{{ application.status }}">{{ application.get_status_display }}</span>
+</section>
+<div class="review-layout">
+  <div class="review-details">
+    <section class="panel review-panel">
+      <div class="panel-heading"><div><h2>{{ application.startup_name|default:"Untitled application" }}</h2><p>{{ application.tagline }}</p></div></div>
+      <dl class="review-facts">
+        <div><dt>Founder</dt><dd>{% if application.founder_profile %}{{ application.founder_profile.full_name }}{% else %}Legacy submission{% endif %}</dd></div>
+        <div><dt>Email</dt><dd>{% if application.founder_profile %}<a href="mailto:{{ application.founder_profile.email }}">{{ application.founder_profile.email }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Phone</dt><dd>{% if application.founder_profile %}{{ application.founder_profile.phone }}{% else %}—{% endif %}</dd></div>
+        <div><dt>Category</dt><dd>{{ application.category|default:"—" }}</dd></div>
+        <div><dt>Founded</dt><dd>{{ application.founded|default:"—" }}</dd></div>
+        <div><dt>Website</dt><dd>{% if application.website %}<a href="{{ application.website }}" target="_blank" rel="noopener">{{ application.website }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Funding requirement</dt><dd>{% if application.funding_requirement %}₹{{ application.funding_requirement|floatformat:0 }}{% else %}—{% endif %}</dd></div>
+        <div><dt>Submitted</dt><dd>{% if application.submitted_at %}{{ application.submitted_at|date:"M j, Y H:i" }}{% else %}Not submitted{% endif %}</dd></div>
+      </dl>
+    </section>
+    <section class="panel review-panel"><h2>Problem statement</h2><p class="review-copy">{{ application.problem_statement|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Proposed solution</h2><p class="review-copy">{{ application.proposed_solution|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Detailed description</h2><p class="review-copy">{{ application.detailed_description|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Target audience</h2><p class="review-copy">{{ application.target_audience|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Business model</h2><p class="review-copy">{{ application.business_model|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Technology used</h2><p class="review-copy">{{ application.technology_used|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Team details</h2><p class="review-copy">{{ application.team_details|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel"><h2>Contact information</h2><p class="review-copy">{{ application.contact_information|default:"Not provided."|linebreaksbr }}</p></section>
+    <section class="panel review-panel">
+      <h2>Startup media</h2>
+      {% if application.logo %}<a class="review-file-link" href="{% url 'founder_application_file' application.pk 'logo' %}" target="_blank" rel="noopener"><img class="review-logo" src="{% url 'founder_application_file' application.pk 'logo' %}" alt="{{ application.startup_name }} logo">View logo</a>{% endif %}
+      {% if application.pitch_deck %}<p><a class="button button-secondary" href="{% url 'founder_application_file' application.pk 'pitch' %}">View pitch deck PDF</a></p>{% endif %}
+      {% if application.images.all %}<div class="review-gallery">{% for image in application.images.all %}<a href="{% url 'founder_application_image' image.pk %}" target="_blank" rel="noopener"><img src="{% url 'founder_application_image' image.pk %}" alt="{{ image.caption|default:application.startup_name }}"></a>{% endfor %}</div>{% else %}<p class="review-copy">No startup images uploaded.</p>{% endif %}
+    </section>
+    {% if application.public_startup %}<section class="panel review-panel"><h2>Public listing</h2><p>{% if application.public_startup.is_approved %}This startup is currently published.{% else %}This startup is currently unpublished.{% endif %}</p></section>{% endif %}
+    {% if application.status == "published" %}<section class="panel review-panel"><h2>Publication</h2><p>Approved and published {{ application.published_at|date:"M j, Y H:i T" }}.</p></section>{% elif application.approved_at %}<section class="panel review-panel"><h2>Publication schedule</h2><p>Approved {{ application.approved_at_local|date:"M j, Y H:i T" }}.</p>{% if application.scheduled_publish_at %}<p>Scheduled publication: {{ application.scheduled_publish_at_local|date:"M j, Y H:i T" }}</p>{% endif %}<p class="review-copy">This application was approved before automatic publishing was enabled. Its existing schedule remains active.</p></section>{% endif %}
+    <section class="panel review-panel"><h2>Message history</h2>
+      {% for message in application.messages.all %}<article class="founder-feedback"><strong>{{ message.get_kind_display }} · {{ message.created_at|date:"M j, Y H:i" }}</strong><p>{{ message.message|linebreaksbr }}</p></article>{% empty %}<p class="review-copy">No messages sent.</p>{% endfor %}
+    </section>
+  </div>
+  <aside class="panel review-actions">
+    <h2>Owner decision</h2>
+    <p class="review-copy">Approving a startup publishes it immediately on the public showcase and notifies the founder. Existing scheduled applications keep their current schedule.</p>
+    {% if application.admin_feedback %}<div class="founder-feedback"><strong>Latest founder feedback</strong><p>{{ application.admin_feedback }}</p></div>{% endif %}
+    <form method="post" class="owner-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions"><button class="button button-primary" type="submit">Apply action</button></div>
+    </form>
+    <a class="button button-danger" href="{% url 'owner_application_delete' application.pk %}">Delete permanently</a>
+  </aside>
+</div>
+{% endblock %}

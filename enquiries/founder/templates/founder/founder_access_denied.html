@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Founder access required | 80startup</title>
+  <link rel="stylesheet" href="{% static 'owner/owner_dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'founder/founder_dashboard.css' %}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand login-brand" href="{% url 'home' %}"><span class="brand-mark">80</span><span>startup<small>FOUNDER ACCESS</small></span></a>
+    <p class="eyebrow">ACCOUNT SWITCH REQUIRED</p>
+    <h1>Founder access only</h1>
+    <p class="login-copy">This browser is signed in with an account that is not linked to a founder profile. Sign out, then log in with your founder account to see its dashboard.</p>
+    <form method="post" action="{% url 'founder_logout' %}">
+      {% csrf_token %}
+      <button class="button button-primary login-submit" type="submit">Sign out and continue</button>
+    </form>
+    <a class="login-back" href="{% url 'home' %}">Back to 80startup</a>
+  </main>
+</body>
+</html>

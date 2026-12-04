@@ -1,0 +1,11 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}Delete startup{% endblock %}
+{% block page_heading %}Delete startup{% endblock %}
+{% block content %}
+<section class="panel confirm-panel">
+  <div class="danger-mark" aria-hidden="true">!</div>
+  <h2>Permanently delete {{ object_name }}?</h2>
+  <p>This cannot be undone. The public listing, founder application, investor and mentor enquiries, related contact records, visitor analytics, messages, and uploaded files will be removed. Cancel if any information must be retained under your data-retention requirements.</p>
+  <form method="post" class="form-actions" onsubmit="return confirm('This permanently deletes the startup and its related records. Continue?');">{% csrf_token %}<a class="button button-secondary" href="{{ cancel_url }}">Cancel</a><button class="button button-danger" type="submit">Permanently delete</button></form>
+</section>
+{% endblock %}

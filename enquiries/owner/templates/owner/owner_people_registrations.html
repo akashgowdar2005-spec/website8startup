@@ -1,0 +1,34 @@
+{% extends "owner/owner_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_heading %}{{ title }}{% endblock %}
+{% block content %}
+<section class="section-toolbar">
+  <p class="section-intro">Review account requests, verify professional profiles and approve or reject access.</p>
+  {% if role == "investors" %}<a class="button button-secondary" href="{% url 'owner_investors' %}">View investor offers</a>{% else %}<a class="button button-secondary" href="{% url 'owner_mentors' %}">View mentor offers</a>{% endif %}
+</section>
+<section class="panel">
+  <form class="search-form" method="get">
+    <label for="profile-search">Search registrations</label>
+    <input id="profile-search" type="search" name="q" value="{{ search }}" placeholder="Name, email or organization">
+    <label for="profile-status">Status</label>
+    <select id="profile-status" name="status"><option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button class="button button-secondary" type="submit">Filter</button>
+  </form>
+  {% if page.object_list %}
+    <div class="table-wrap"><table><thead><tr><th>Profile</th><th>Contact</th><th>Expertise</th><th>Registration</th><th>Review</th></tr></thead><tbody>
+      {% for profile in page %}<tr>
+        <td><strong>{{ profile.full_name }}</strong><span class="table-secondary">{{ profile.organization|default:"Independent" }}</span></td>
+        <td><a class="table-secondary email-link" href="mailto:{{ profile.email }}">{{ profile.email }}</a><span class="table-secondary">{{ profile.phone }}</span></td>
+        <td>{% if role == "mentors" %}{{ profile.expertise }} · {{ profile.experience }} years{% else %}Investor profile{% endif %}</td>
+        <td><span class="status-pill status-{{ profile.status }}">{{ profile.get_status_display }}</span><span class="table-secondary">{{ profile.created_at|date:"M j, Y" }}</span>{% if profile.review_feedback %}<p>{{ profile.review_feedback }}</p>{% endif %}</td>
+        <td><form method="post" action="{% url 'owner_people_status' role profile.pk %}" class="inline-status-form">{% csrf_token %}
+          <select name="status" aria-label="Registration status">{% for value,label in statuses %}<option value="{{ value }}" {% if profile.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          <textarea name="review_feedback" rows="2" maxlength="3000" placeholder="Required for rejection">{{ profile.review_feedback }}</textarea>
+          <button class="small-action" type="submit">Save review</button>
+        </form></td>
+      </tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state">No registrations match these filters.</div>{% endif %}
+  {% include "owner/owner_pagination.html" %}
+</section>
+{% endblock %}
